@@ -113,6 +113,7 @@ clone_dir main https://github.com/chenmozhijin/luci-app-socat luci-app-socat
 
 # luci-app-tailscale
 clone_dir master https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community luci-app-tailscale-community
+# clone_dir https://github.com/whzhni1/luci-app-tailscale luci-app-tailscale
 
 # 看门狗(菜单项放到服务里面)
 clone_dir main https://github.com/sirpdboy/luci-app-watchdog.git luci-app-watchdog watchdog
@@ -136,6 +137,7 @@ git_clone https://github.com/stevenjoezhang/luci-app-adguardhome luci-app-adguar
 
 # lucky 大吉
 clone_all https://github.com/gdy666/luci-app-lucky
+# clone_dir https://github.com/whzhni1/luci-app-lucky luci-app-lucky
 
 # ddnsto
 clone_dir https://github.com/linkease/ddnsto-openwrt-package luci-app-ddnsto ddnsto
