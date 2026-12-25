@@ -282,7 +282,7 @@ sed -i 's/"order"[[:space:]]*:[[:space:]]*100/"order": 90/g' $destination_dir/lu
 
 # 修改主题多余版本信息
 sed -i 's|<a class="luci-link" href="https://github.com/openwrt/luci"|<a|g' feeds/luci/themes/luci-theme-argon/ucode/template/themes/argon/footer.ut
-sed -i 's|<a class="luci-link" href="https://github.com/openwrt/luci"|<a|g' feeds/luci/themes/luci-theme-argon/ucode/template/themes/argon/footer_login.ut
+sed -i 's|<a href="https://github.com/openwrt/luci"|<a|g' feeds/luci/themes/luci-theme-argon/ucode/template/themes/argon/footer_login.ut
 sed -i 's|<a href="https://github.com/jerrykuku/luci-theme-argon" target="_blank">|<a>|g' feeds/luci/themes/luci-theme-argon/ucode/template/themes/argon/footer.ut
 sed -i 's|<a href="https://github.com/jerrykuku/luci-theme-argon" target="_blank">|<a>|g' feeds/luci/themes/luci-theme-argon/ucode/template/themes/argon/footer_login.ut
 
