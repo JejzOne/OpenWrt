@@ -220,16 +220,17 @@ popd
 git_clone https://github.com/eamonxg/luci-theme-aurora
 git_clone https://github.com/eamonxg/luci-app-aurora-config
 # git_clone https://github.com/kiddin9/luci-theme-edge
-git_clone https://github.com/jerrykuku/luci-theme-argon
+# git_clone https://github.com/jerrykuku/luci-theme-argon
 # git_clone https://github.com/jerrykuku/luci-app-argon-config
-# clone_all https://github.com/sbwml/luci-theme-argon
+clone_all https://github.com/sbwml/luci-theme-argon
+git_clone https://github.com/xylz0928/luci-theme-liquid
 
 
 # argon主题背景
-# 替换所有文件内容中的 bg1.webp 为 bg1.jpg
-find "feeds/luci/themes/luci-theme-argon" -type f -exec sed -i 's/bg1\.webp/bg1.jpg/g' {} +
+# 替换所有文件内容中的 bg.webp 为 bg1.jpg
+find "feeds/luci/themes/luci-theme-argon" -type f -exec sed -i 's/bg\.webp/bg1.jpg/g' {} +
 # 替换所有文件名
-find "feeds/luci/themes/luci-theme-argon" -type f -name "bg1.webp" -exec bash -c 'mv "$1" "${1/bg1.webp/bg1.jpg}"' _ {} \;
+find "feeds/luci/themes/luci-theme-argon" -type f -name "bg.webp" -exec bash -c 'mv "$1" "${1/bg.webp/bg1.jpg}"' _ {} \;
 
 # 更改argon主题背景
 # cp -f $GITHUB_WORKSPACE/personal/bg1.jpg feeds/luci/themes/luci-theme-argon/htdocs/luci-static/argon/img/bg1.jpg
@@ -243,7 +244,13 @@ if [ -f "$ARGON_IMG_FILE" ]; then
 
     echo "$bg_file argon wallpaper has been replaced!"
 fi
-ARGON_CONFIG_FILE="feeds/luci/themes/luci-theme-argon/root/etc/config/argon"
+
+if [ -d "feeds/luci/applications/luci-app-argon-config" ]; then
+    base_dir="feeds/luci/applications/luci-app-argon-config"
+elif [ -d "$destination_dir/luci-app-argon-config" ]; then
+    base_dir="$destination_dir/luci-app-argon-config"
+fi
+ARGON_CONFIG_FILE="$base_dir/root/etc/config/argon"
 if [ -f "$ARGON_CONFIG_FILE" ]; then
     # 设置Argon主题的登录页面壁纸为内建
     sed -i "s/option online_wallpaper 'bing'/option online_wallpaper 'none'/" $ARGON_CONFIG_FILE
@@ -275,7 +282,7 @@ default_theme='argon'
 sed -i "s/bootstrap/$default_theme/g" feeds/luci/modules/luci-base/root/etc/config/luci
 
 # 更改 argon主题设置 顺序
-sed -i 's/"order"[[:space:]]*:[[:space:]]*85/"order": 90/g' feeds/luci/themes/luci-theme-argon/root/usr/share/luci/menu.d/luci-app-argon-config.json
+sed -i 's/"order"[[:space:]]*:[[:space:]]*85/"order": 90/g' $base_dir/root/usr/share/luci/menu.d/luci-app-argon-config.json
 
 # 更改 aurora主题设置 顺序
 sed -i 's/"order"[[:space:]]*:[[:space:]]*100/"order": 90/g' $destination_dir/luci-app-aurora-config/root/usr/share/luci/menu.d/luci-app-aurora.json
