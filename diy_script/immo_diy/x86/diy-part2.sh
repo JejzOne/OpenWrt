@@ -244,7 +244,6 @@ if [ -f "$ARGON_IMG_FILE" ]; then
 
     echo "$bg_file argon wallpaper has been replaced!"
 fi
-
 if [ -d "feeds/luci/applications/luci-app-argon-config" ]; then
     base_dir="feeds/luci/applications/luci-app-argon-config"
 elif [ -d "$destination_dir/luci-app-argon-config" ]; then
@@ -270,9 +269,9 @@ fi
 # 取消自添加主题的默认设置
 find package -type f -path '*/luci-theme-*/root/etc/uci-defaults/*' |
 while IFS= read -r f; do
-  if grep -q 'set luci.main.mediaurlbase' "$f"; then
+  if grep -Eq '(^|[[:space:]])(uci[[:space:]]+)?set[[:space:]]+["'\'']?luci\.main\.mediaurlbase=' "$f"; then
     echo -n "Cleaning $f ..."
-    sed -i '/set luci.main.mediaurlbase/d' "$f"
+    sed -i -E '/(^|[[:space:]])(uci[[:space:]]+)?set[[:space:]]+["'\'']?luci\.main\.mediaurlbase=/d' "$f"
     echo "✅"
   fi
 done
@@ -289,6 +288,7 @@ sed -i 's/"order"[[:space:]]*:[[:space:]]*100/"order": 90/g' $destination_dir/lu
 
 # 修改主题多余版本信息
 sed -i 's|<a class="luci-link" href="https://github.com/openwrt/luci"|<a|g' feeds/luci/themes/luci-theme-argon/ucode/template/themes/argon/footer.ut
+sed -i 's|<a href="https://github.com/openwrt/luci"|<a|g' feeds/luci/themes/luci-theme-argon/ucode/template/themes/argon/footer.ut
 sed -i 's|<a href="https://github.com/openwrt/luci"|<a|g' feeds/luci/themes/luci-theme-argon/ucode/template/themes/argon/footer_login.ut
 sed -i 's|<a href="https://github.com/jerrykuku/luci-theme-argon" target="_blank">|<a>|g' feeds/luci/themes/luci-theme-argon/ucode/template/themes/argon/footer.ut
 sed -i 's|<a href="https://github.com/jerrykuku/luci-theme-argon" target="_blank">|<a>|g' feeds/luci/themes/luci-theme-argon/ucode/template/themes/argon/footer_login.ut
